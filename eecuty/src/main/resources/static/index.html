@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EECUTY - Produtos Sustentáveis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logos">
+        <img src="./assets/img/EECUTY-removebg-preview.png" alt="logo EECUTY" class="logo"> 
+      </div>
+      <div class="header-actions">
+        <a href="login.html" class="login-link">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Principal com Carrossel -->
+  <section class="banner">
+    <div class="carousel">
+      <div class="slides">
+        <div class="slide">
+          <img src="./assets/img/img1.jpg" alt="Talheres de madeira">
+          <div class="slide-text">
+            <h2>Produtos Sustentáveis</h2>
+            <p>Descubra itens ecológicos para o seu dia a dia</p>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="./assets/img/img2.jpg" alt="pratos descartaveis compostaveis">
+          <div class="slide-text">
+            <h2>Consumo Consciente</h2>
+            <p>Faça escolhas que respeitam o meio ambiente</p>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="./assets/img/img3.webp" alt="Utensílios sustentáveis">
+          <div class="slide-text">
+            <h2>Qualidade Natural</h2>
+            <p>Produtos feitos com materiais renováveis</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-indicators">
+        <span class="indicator active" data-slide="0"></span>
+        <span class="indicator" data-slide="1"></span>
+        <span class="indicator" data-slide="2"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section class="produtos">
+    <div class="container">
+      <h2>Nossos Produtos</h2>
+      
+      <div class="pesquisa">
+        <input type="text" placeholder="Pesquisar Produtos">
+        <button class="search-btn">🔍</button>
+      </div>
+
+      <div class="categorias">
+        <button class="categoria-btn active" data-categoria="todos">Todos</button>
+        <button class="categoria-btn" data-categoria="talheres">Talheres</button>
+        <button class="categoria-btn" data-categoria="pratos">Pratos</button>
+        <button class="categoria-btn" data-categoria="utensilios">Utensílios</button>
+      </div>
+
+      <div class="lista-produtos">
+        <div class="produto" data-categoria="talheres">
+          <div class="produto-img">
+            <img src="./assets/img/img1.jpg" alt="Talheres de madeira">
+            <span class="produto-tag">Ecológico</span>
+          </div>
+          <div class="produto-info">
+            <h3>Talheres de Madeira</h3>
+            <p>Conjunto de talheres sustentáveis feitos de madeira de reflorestamento</p>
+            <div class="produto-preco">
+              <span class="preco">R$25,50</span>
+              <span class="parcelamento">ou 3x de R$8,50</span>
+            </div>
+            <button class="btn-carrinho">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+
+        <div class="produto" data-categoria="pratos">
+          <div class="produto-img">
+            <img src="./assets/img/img2.jpg" alt="pratos descartaveis compostaveis">
+            <span class="produto-tag">Compostável</span>
+          </div>
+          <div class="produto-info">
+            <h3>Pratos Descartáveis Compostáveis</h3>
+            <p>Pratos biodegradáveis feitos de fibras naturais, ideal para eventos</p>
+            <div class="produto-preco">
+              <span class="preco">R$45,00</span>
+              <span class="parcelamento">ou 4x de R$11,25</span>
+            </div>
+            <button class="btn-carrinho">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+
+        <div class="produto" data-categoria="utensilios">
+          <div class="produto-img">
+            <img src="./assets/img/img3.webp" alt="Utensílios sustentáveis">
+            <span class="produto-tag">Sustentável</span>
+          </div>
+          <div class="produto-info">
+            <h3>Kit Utensílios Sustentáveis</h3>
+            <p>Conjunto completo de utensílios ecológicos para o dia a dia</p>
+            <div class="produto-preco">
+              <span class="preco">R$32,90</span>
+              <span class="parcelamento">ou 3x de R$10,97</span>
+            </div>
+            <button class="btn-carrinho">Adicionar ao Carrinho</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>EECUTY</h4>
+          <p>Marketplace de produtos sustentáveis e ecológicos para um consumo consciente.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Links Rápidos</h4>
+          <ul>
+            <li><a href="sobre.html">Sobre Nós</a></li>
+            <li><a href="#">Contato</a></li>
+            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="#">Termos de Uso</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contato</h4>
+          <p>contato@eecuty.com</p>
+          <p>(11) 9999-9999</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 EECUTY - Todos os direitos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  // Script do carrossel automático
+  let index = 0;
+  const slides = document.querySelector(".slides");
+  const totalSlides = document.querySelectorAll(".slides .slide").length;
+  const indicators = document.querySelectorAll(".indicator");
+  let carouselInterval;
+
+  function mudarSlide() {
+    index = (index + 1) % totalSlides;
+    atualizarCarrossel();
+  }
+
+  function atualizarCarrossel() {
+    const offset = -index * 100;
+    slides.style.transform = `translateX(${offset}%)`;
+    
+    // Atualizar indicadores
+    indicators.forEach((indicator, i) => {
+      if (i === index) {
+        indicator.classList.add("active");
+      } else {
+        indicator.classList.remove("active");
+      }
+    });
+  }
+
+  // Adicionar evento de clique nos indicadores
+  indicators.forEach((indicator, i) => {
+    indicator.addEventListener("click", () => {
+      index = i;
+      atualizarCarrossel();
+      reiniciarIntervalo();
+    });
+  });
+
+  function reiniciarIntervalo() {
+    // Limpar intervalo existente
+    clearInterval(carouselInterval);
+    // Reiniciar intervalo
+    carouselInterval = setInterval(mudarSlide, 5000);
+  }
+
+  // Iniciar o carrossel automaticamente a cada 5 segundos
+  carouselInterval = setInterval(mudarSlide, 5000);
+
+  // Filtro de categorias
+  const categoriaBtns = document.querySelectorAll(".categoria-btn");
+  const produtos = document.querySelectorAll(".produto");
+
+  categoriaBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      // Remove active de todos os botões
+      categoriaBtns.forEach(b => b.classList.remove("active"));
+      // Adiciona active no botão clicado
+      btn.classList.add("active");
+      
+      const categoria = btn.getAttribute("data-categoria");
+      
+      // Filtra os produtos
+      produtos.forEach(produto => {
+        if (categoria === "todos" || produto.getAttribute("data-categoria") === categoria) {
+          produto.style.display = "block";
+        } else {
+          produto.style.display = "none";
+        }
+      });
+    });
+  });
+
+  // Efeito ao adicionar ao carrinho
+  const botoesCarrinho = document.querySelectorAll(".btn-carrinho");
+  
+  botoesCarrinho.forEach(botao => {
+    botao.addEventListener("click", function() {
+      const originalText = this.textContent;
+      this.textContent = "Adicionado!";
+      this.style.backgroundColor = "#2f3e1c";
+      
+      setTimeout(() => {
+        this.textContent = originalText;
+        this.style.backgroundColor = "";
+      }, 1500);
+    });
+  });
+</script>
+
+</body>
+</html>
