@@ -63,5 +63,103 @@
       }
     });
   </script>
+
+      //    NOVA FUNÇÃO: LOGIN DE ADMIN 
+      
+      if ((username === 'admin' || username === 'admin@eecuty.com') && password === 'admin123') {
+        message.textContent = 'Bem-vindo, administrador!';
+        message.style.color = '#4b6b2b';
+        
+        setTimeout(() => {
+          window.location.href = 'admin.html'; // Nova página que vou criar abaixo
+        }, 1000);
+        return;
+      }
+
+      // se nada corresponder
+      message.textContent = 'Usuário ou senha incorretos!';
+      message.style.color = '#ff4444';
+    });
+  </script>
+<!-- SISTEMA DE VERIFICAÇÃO SE É ADMIN OU USUÁRIO -->
+<script>
+    function verificarLogin() {
+        const usuario = document.getElementById("username").value.trim();
+        const senha = document.getElementById("password").value.trim();
+
+        
+        if (usuario === "admin" && senha === "admin123") {
+            abrirPainelAdmin();
+        } else {
+            window.location.href = "/home.html"; // Página normal do usuário
+        }
+    }
+
+    function abrirPainelAdmin() {
+    
+        document.getElementById("adminPanel").style.display = "flex";
+    }
+</script>
+
+<!-- PAINEL ADMINISTRATIVO OCULTO -->
+<div id="adminPanel" style="
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    backdrop-filter: blur(8px);
+    background: rgba(0,0,0,0.65);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+">
+
+    <div style="
+        width: 420px;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        text-align:center;
+        font-family: Arial, sans-serif;
+    ">
+        <h2 style="margin-bottom:20px; font-size:24px; color:#222;">
+            Painel Administrativo
+        </h2>
+
+        <button style="
+            width:100%; padding:10px; margin:8px 0;
+            background:#4CAF50; color:white; border:none;
+            border-radius:8px; font-size:16px; cursor:pointer;
+        ">
+            Gerenciar Conteúdos
+        </button>
+
+        <button style="
+            width:100%; padding:10px; margin:8px 0;
+            background:#2196F3; color:white; border:none;
+            border-radius:8px; font-size:16px; cursor:pointer;
+        ">
+            Gerenciar Permissões
+        </button>
+
+        <button style="
+            width:100%; padding:10px; margin:8px 0;
+            background:#FF9800; color:white; border:none;
+            border-radius:8px; font-size:16px; cursor:pointer;
+        ">
+            Gerenciar Perfis de Usuários
+        </button>
+
+        <button onclick="document.getElementById('adminPanel').style.display='none'"
+            style="
+                width:100%; padding:10px; margin-top:14px;
+                background:#f44336; color:white; border:none;
+                border-radius:8px; font-size:16px; cursor:pointer;
+            ">
+            Fechar Painel
+        </button>
+    </div>
+</div>
 </body>
 </html>
